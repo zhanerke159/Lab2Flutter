@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Поле поиска: запрос уходит, когда нажали Done/Search на клавиатуре.
 class CatalogueSearchField extends StatefulWidget {
