@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Картинка блюда с заглушкой, если её нет или она не загрузилась.
 /// TheMealDB отдаёт размеры: small, medium, large (добавляются к ссылке).
