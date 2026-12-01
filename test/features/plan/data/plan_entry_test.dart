@@ -7,7 +7,8 @@ void main() {
     'id': '1',
     'recipeId': '52772',
     'recipeName': 'Teriyaki Chicken Casserole',
-    'thumbUrl': 'https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg',
+    'thumbUrl':
+        'https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg',
     'day': '2026-12-03T00:00:00.000Z',
     'mealType': 'dinner',
     'servings': 2,
