@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Пусто: предложение и действие. Общий виджет для обоих списков.
 class EmptyView extends StatelessWidget {
