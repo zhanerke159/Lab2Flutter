@@ -43,10 +43,10 @@ bool requiredBool(Map<String, dynamic> json, String key, String resource) {
 
 /// Обязательная дата в формате ISO 8601.
 DateTime requiredDateTime(
-    Map<String, dynamic> json,
-    String key,
-    String resource,
-    ) {
+  Map<String, dynamic> json,
+  String key,
+  String resource,
+) {
   final value = json[key];
   if (value is String) {
     final parsed = DateTime.tryParse(value);

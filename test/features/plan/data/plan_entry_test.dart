@@ -48,10 +48,10 @@ void main() {
       final bad = Map<String, dynamic>.from(json)..['servings'] = 'two';
 
       expect(
-            () => PlanEntry.fromJson(bad),
+        () => PlanEntry.fromJson(bad),
         throwsA(
           isA<BadResponseException>().having(
-                (e) => e.message,
+            (e) => e.message,
             'message',
             contains('PlanEntry.servings'),
           ),

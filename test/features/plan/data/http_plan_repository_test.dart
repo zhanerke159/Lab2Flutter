@@ -65,7 +65,7 @@ void main() {
       repo.getAll(),
       throwsA(
         isA<BadResponseException>().having(
-              (e) => e.message,
+          (e) => e.message,
           'message',
           contains('PlanEntry.servings'),
         ),
