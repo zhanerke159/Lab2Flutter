@@ -7,8 +7,7 @@ import 'profile_storage.dart';
 
 /// Фото профиля. Диалоги и настройки показывает экран, здесь только данные.
 class ProfileNotifier extends ChangeNotifier {
-  ProfileNotifier(this._gateway, this._storage, {String? photoPath})
-    : _photoPath = photoPath;
+  ProfileNotifier(this._gateway, this._storage, {this._photoPath});
 
   final PhotoGateway _gateway;
   final ProfileStorage _storage;

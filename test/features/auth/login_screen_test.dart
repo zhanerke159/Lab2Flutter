@@ -15,7 +15,7 @@ void main() {
   testWidgets('empty fields show validation errors', (tester) async {
     await tester.pumpWidget(_app());
 
-    await tester.tap(find.text('Sign in').last);
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pump();
 
     expect(find.text('Enter your username'), findsOneWidget);
@@ -27,7 +27,7 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField).first, 'emilys');
     await tester.enterText(find.byType(TextFormField).last, '1');
-    await tester.tap(find.text('Sign in').last);
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
 
     expect(find.text('Wrong username or password.'), findsOneWidget);

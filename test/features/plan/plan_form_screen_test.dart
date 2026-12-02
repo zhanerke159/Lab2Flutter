@@ -8,10 +8,10 @@ import 'package:the_meal_db/features/plan/plan_notifier.dart';
 
 /// Главный экран с кнопкой, которая открывает форму и запоминает результат.
 Future<void> _openForm(
-    WidgetTester tester,
-    PlanNotifier notifier,
-    void Function(PlanEntry?) onResult,
-    ) async {
+  WidgetTester tester,
+  PlanNotifier notifier,
+  void Function(PlanEntry?) onResult,
+) async {
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: notifier,
@@ -35,9 +35,7 @@ Future<void> _openForm(
 }
 
 void main() {
-  testWidgets('empty name shows an error and nothing is saved', (
-      tester,
-      ) async {
+  testWidgets('empty name shows an error and nothing is saved', (tester) async {
     final repo = FakePlanRepository();
     await _openForm(tester, PlanNotifier(repo), (_) {});
 
@@ -64,8 +62,8 @@ void main() {
   });
 
   testWidgets('a dirty form asks before leaving, a clean one does not', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final notifier = PlanNotifier(FakePlanRepository());
     await _openForm(tester, notifier, (_) {});
 
@@ -77,6 +75,8 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'x');
+    await tester.pumpAndSettle();
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Discard changes?'), findsOneWidget);
   });
