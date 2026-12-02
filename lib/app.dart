@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'core/app_routes.dart';
 import 'core/storage/token_storage.dart';
+import 'features/about/about_screen.dart';
 import 'features/auth/auth_notifier.dart';
 import 'features/auth/auth_repository.dart';
 import 'features/auth/login_screen.dart';
@@ -112,6 +113,10 @@ class MealApp extends StatelessWidget {
         builder: (_) => PlanFormScreen(
           args: args is PlanFormArgs ? args : const PlanFormArgs(),
         ),
+      ),
+      AppRoutes.about => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => const AboutScreen(),
       ),
       _ => null,
     };

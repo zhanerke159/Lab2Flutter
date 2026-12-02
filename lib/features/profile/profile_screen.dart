@@ -5,6 +5,7 @@ import 'photo_outcome.dart';
 import 'photo_source.dart';
 import 'profile_avatar.dart';
 import 'profile_notifier.dart';
+import '../../core/app_routes.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -30,6 +31,12 @@ class ProfileScreen extends StatelessWidget {
                     )
                   : const Icon(Icons.photo_camera),
               label: const Text('Change photo'),
+            ),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.about),
+              icon: const Icon(Icons.info_outline),
+              label: const Text('About'),
             ),
           ],
         ),
