@@ -9,6 +9,18 @@ abstract final class Env {
     defaultValue: 'www.themealdb.com',
   );
 
+  /// Хост коллекции (MockAPI.io).
+  static const planHost = String.fromEnvironment(
+    'PLAN_HOST',
+    defaultValue: '6b0e82379c7de9cee4065af6.mockapi.io',
+  );
+
+  /// Хост входа (dummyjson.com).
+  static const authHost = String.fromEnvironment(
+    'AUTH_HOST',
+    defaultValue: 'dummyjson.com',
+  );
+
   /// Запуск без сети: все репозитории Fake...
   static const useFakes = bool.fromEnvironment('USE_FAKES');
 }
