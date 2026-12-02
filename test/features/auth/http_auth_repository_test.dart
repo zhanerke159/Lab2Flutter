@@ -24,7 +24,10 @@ void main() {
 
     expect(token, 'abc');
     expect(seen.url.path, '/auth/login');
-    expect(jsonDecode(seen.body), {'username': 'emilys', 'password': 'emilyspass'});
+    expect(jsonDecode(seen.body), {
+      'username': 'emilys',
+      'password': 'emilyspass',
+    });
   });
 
   test('400 -> ClientException', () {

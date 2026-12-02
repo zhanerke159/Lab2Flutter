@@ -96,10 +96,9 @@ void main() {
   });
 
   test('a second call while busy does nothing', () async {
-    final gateway = _ScriptedGateway(
-      [const PhotoResult(PhotoOutcome.picked, '/a.jpg')],
-      delay: const Duration(milliseconds: 20),
-    );
+    final gateway = _ScriptedGateway([
+      const PhotoResult(PhotoOutcome.picked, '/a.jpg'),
+    ], delay: const Duration(milliseconds: 20));
     final notifier = ProfileNotifier(gateway, _MemoryStorage());
 
     final first = notifier.change(PhotoSource.camera);

@@ -7,6 +7,7 @@ String apiErrorText(ApiException error) => switch (error) {
   UnauthorizedException() => 'Please sign in again.',
   NotFoundException() => 'Nothing was found.',
   ClientException(:final status) => 'Request error ($status).',
-  ServerException(:final status) => 'Server problem ($status). Try again later.',
+  ServerException(:final status) =>
+    'Server problem ($status). Try again later.',
   BadResponseException() => 'Unexpected answer from the server.',
 };

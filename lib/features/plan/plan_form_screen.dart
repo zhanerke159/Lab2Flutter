@@ -62,7 +62,9 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
       canPop: !_dirty || _saved,
       onPopInvokedWithResult: _onPopInvoked,
       child: Scaffold(
-        appBar: AppBar(title: Text(_editing == null ? 'New meal' : 'Edit meal')),
+        appBar: AppBar(
+          title: Text(_editing == null ? 'New meal' : 'Edit meal'),
+        ),
         body: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.all(16),
@@ -102,8 +104,9 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
         labelText: 'Meal name',
         border: OutlineInputBorder(),
       ),
-      validator: (value) =>
-      (value == null || value.trim().isEmpty) ? 'Enter the meal name' : null,
+      validator: (value) => (value == null || value.trim().isEmpty)
+          ? 'Enter the meal name'
+          : null,
     );
   }
 
@@ -190,10 +193,10 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
       onPressed: _saving ? null : _submit,
       child: _saving
           ? const SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      )
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
           : const Text('Save'),
     );
   }

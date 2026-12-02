@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../auth/sign_out_button.dart';
 import '../../core/app_routes.dart';
 import 'data/plan_entry.dart';
@@ -34,8 +35,7 @@ class PlanScreen extends StatelessWidget {
       AppRoutes.planForm,
     );
     if (!context.mounted || saved == null) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Added: ${saved.recipeName}')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Added: ${saved.recipeName}')));
   }
 }

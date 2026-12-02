@@ -79,8 +79,9 @@ class _LoginScreenState extends State<LoginScreen> {
         helperText: 'Test user: emilys',
         border: OutlineInputBorder(),
       ),
-      validator: (value) =>
-          (value == null || value.trim().isEmpty) ? 'Enter your username' : null,
+      validator: (value) => (value == null || value.trim().isEmpty)
+          ? 'Enter your username'
+          : null,
     );
   }
 
