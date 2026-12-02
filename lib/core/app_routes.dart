@@ -5,4 +5,5 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const detail = '/meal';
   static const planForm = '/plan/form';
+  static const about = '/about';
 }
