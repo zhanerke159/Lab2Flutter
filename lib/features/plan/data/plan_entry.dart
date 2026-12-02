@@ -1,5 +1,7 @@
+import '../../../core/api/json_reader.dart';
 import 'plan_status.dart';
 
+/// Запись плана питания: какое блюдо, в какой день и какой приём пищи.
 class PlanEntry {
   const PlanEntry({
     required this.id,
@@ -13,6 +15,20 @@ class PlanEntry {
     this.notes,
   });
 
+  factory PlanEntry.fromJson(Map<String, dynamic> json) {
+    return PlanEntry(
+      id: requiredString(json, 'id', 'PlanEntry'),
+      recipeId: requiredString(json, 'recipeId', 'PlanEntry'),
+      recipeName: requiredString(json, 'recipeName', 'PlanEntry'),
+      thumbUrl: optionalString(json, 'thumbUrl', 'PlanEntry'),
+      day: requiredDateTime(json, 'day', 'PlanEntry'),
+      mealType: requiredString(json, 'mealType', 'PlanEntry'),
+      servings: requiredInt(json, 'servings', 'PlanEntry'),
+      done: requiredBool(json, 'done', 'PlanEntry'),
+      notes: optionalString(json, 'notes', 'PlanEntry'),
+    );
+  }
+
   final String id;
   final String recipeId;
   final String recipeName;
@@ -23,19 +39,28 @@ class PlanEntry {
   final bool done;
   final String? notes;
 
-  factory PlanEntry.fromJson(Map<String, dynamic> json) {
-    return PlanEntry(
-      id: (json['id'] as String?) ?? '',
-      recipeId: json['recipeId'] as String,
-      recipeName: json['recipeName'] as String,
-      thumbUrl: json['thumbUrl'] as String?,
-      day: DateTime.parse(json['day'] as String),
-      mealType: json['mealType'] as String,
-      servings: (json['servings'] as num).toInt(),
-      done: json['done'] as bool,
-      notes: json['notes'] as String?,
-    );
+  /// Дата для показа: дд.мм.гггг по местному времени.
+  static String formatDay(DateTime day) {
+    final local = day.toLocal();
+    final d = local.day.toString().padLeft(2, '0');
+    final m = local.month.toString().padLeft(2, '0');
+    return '$d.$m.${local.year}';
   }
+
+  String get dayLabel => formatDay(day);
+
+  /// Производное значение (R16): считается в модели, а не в build().
+  PlanStatus statusOn(DateTime now) {
+    if (done) return PlanStatus.done;
+    final today = DateTime(now.year, now.month, now.day);
+    final local = day.toLocal();
+    final planned = DateTime(local.year, local.month, local.day);
+    if (planned == today) return PlanStatus.today;
+    if (planned.isBefore(today)) return PlanStatus.overdue;
+    return PlanStatus.upcoming;
+  }
+
+  PlanStatus get status => statusOn(DateTime.now());
 
   Map<String, dynamic> toJson() {
     return {
@@ -74,18 +99,6 @@ class PlanEntry {
       notes: notes ?? this.notes,
     );
   }
-
-  PlanStatus statusOn(DateTime now) {
-    if (done) return PlanStatus.done;
-    final today = DateTime(now.year, now.month, now.day);
-    final local = day.toLocal();
-    final planned = DateTime(local.year, local.month, local.day);
-    if (planned == today) return PlanStatus.today;
-    if (planned.isBefore(today)) return PlanStatus.overdue;
-    return PlanStatus.upcoming;
-  }
-
-  PlanStatus get status => statusOn(DateTime.now());
 
   @override
   bool operator ==(Object other) {

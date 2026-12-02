@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:the_meal_db/core/api/api_exception.dart';
 import 'package:the_meal_db/features/plan/data/plan_entry.dart';
 import 'package:the_meal_db/features/plan/data/plan_status.dart';
 
@@ -7,7 +8,7 @@ void main() {
     'id': '1',
     'recipeId': '52772',
     'recipeName': 'Teriyaki Chicken Casserole',
-    'thumbUrl': 'https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg',
+    'thumbUrl': 'https://www.themealdb.com/images/media/meals/x.jpg',
     'day': '2026-12-03T00:00:00.000Z',
     'mealType': 'dinner',
     'servings': 2,
@@ -26,6 +27,12 @@ void main() {
       expect(entry.day, DateTime.utc(2026, 12, 3));
     });
 
+    test('reads a whole number sent as 2.0', () {
+      final copy = Map<String, dynamic>.from(json)..['servings'] = 2.0;
+
+      expect(PlanEntry.fromJson(copy).servings, 2);
+    });
+
     test('accepts missing optional fields', () {
       final copy = Map<String, dynamic>.from(json)
         ..remove('thumbUrl')
@@ -37,10 +44,19 @@ void main() {
       expect(entry.notes, isNull);
     });
 
-    test('throws on a wrong field type', () {
+    test('a wrong field type names the resource and the field', () {
       final bad = Map<String, dynamic>.from(json)..['servings'] = 'two';
 
-      expect(() => PlanEntry.fromJson(bad), throwsA(isA<TypeError>()));
+      expect(
+            () => PlanEntry.fromJson(bad),
+        throwsA(
+          isA<BadResponseException>().having(
+                (e) => e.message,
+            'message',
+            contains('PlanEntry.servings'),
+          ),
+        ),
+      );
     });
 
     test('toJson and fromJson give the same object back', () {
@@ -48,6 +64,10 @@ void main() {
 
       expect(PlanEntry.fromJson(entry.toJson()), entry);
     });
+  });
+
+  test('dayLabel is dd.mm.yyyy', () {
+    expect(PlanEntry.formatDay(DateTime(2026, 12, 3)), '03.12.2026');
   });
 
   group('PlanEntry.statusOn', () {
