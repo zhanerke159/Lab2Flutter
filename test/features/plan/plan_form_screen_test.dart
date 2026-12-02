@@ -69,7 +69,7 @@ void main() {
     final notifier = PlanNotifier(FakePlanRepository());
     await _openForm(tester, notifier, (_) {});
 
-    await tester.binding.handlePopRoute();
+    await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Discard changes?'), findsNothing);
     expect(find.text('open'), findsOneWidget);
@@ -77,7 +77,6 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'x');
-    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Discard changes?'), findsOneWidget);
   });
