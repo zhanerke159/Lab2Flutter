@@ -21,6 +21,13 @@ class ProfileScreen extends StatelessWidget {
           children: [
             ProfileAvatar(path: notifier.photoPath),
             const SizedBox(height: 16),
+            if (notifier.username != null) ...[
+              Text(
+                notifier.username!,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+            ],
             FilledButton.icon(
               onPressed: notifier.busy ? null : () => _choose(context),
               icon: notifier.busy

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../core/api/api_error_text.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/app_routes.dart';
+import '../profile/profile_notifier.dart';
 import 'auth_notifier.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -117,7 +118,10 @@ class _LoginScreenState extends State<LoginScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     try {
-      await auth.signIn(_username.text.trim(), _password.text);
+      final username = _username.text.trim();
+      await auth.signIn(username, _password.text);
+      if (!mounted) return;
+      await context.read<ProfileNotifier>().setUsername(username);
       if (!mounted) return;
       unawaited(
         navigator.pushNamedAndRemoveUntil(AppRoutes.catalogue, (_) => false),

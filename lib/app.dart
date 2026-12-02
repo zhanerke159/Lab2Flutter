@@ -34,6 +34,7 @@ class MealApp extends StatelessWidget {
     required this.profileStorage,
     required this.signedIn,
     required this.photoPath,
+    this.username,
   });
 
   final MealRepository mealRepository;
@@ -46,6 +47,7 @@ class MealApp extends StatelessWidget {
   /// Есть ли сохранённый токен: от этого зависит первый экран (R28).
   final bool signedIn;
   final String? photoPath;
+  final String? username;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +75,7 @@ class MealApp extends StatelessWidget {
             photoGateway,
             profileStorage,
             photoPath: photoPath,
+            username: username,
           ),
         ),
       ],

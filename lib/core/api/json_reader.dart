@@ -1,5 +1,5 @@
 import 'api_exception.dart';
-
+///	Помогает безопасно читать значения из JSON и проверять их типы.
 /// Обязательная строка. Неверный тип или пусто -> BadResponseException
 /// с именем ресурса и поля.
 String requiredString(Map<String, dynamic> json, String key, String resource) {

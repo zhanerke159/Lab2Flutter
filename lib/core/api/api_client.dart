@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
+//отправляет HTTP-запросы
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 

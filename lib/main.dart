@@ -34,6 +34,7 @@ Future<void> main() async {
   // Читаем до runApp: первый экран и фото известны сразу (R28, R32).
   final signedIn = await tokenStorage.readToken() != null;
   final photoPath = await profileStorage.readPhotoPath();
+  final username = await profileStorage.readUsername();
 
   final MealRepository mealRepository = Env.useFakes
       ? FakeMealRepository(delay: const Duration(milliseconds: 600))
@@ -61,6 +62,7 @@ Future<void> main() async {
       profileStorage: profileStorage,
       signedIn: signedIn,
       photoPath: photoPath,
+      username: username,
     ),
   );
 }

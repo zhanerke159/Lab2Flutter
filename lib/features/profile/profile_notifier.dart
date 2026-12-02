@@ -7,16 +7,23 @@ import 'profile_storage.dart';
 
 /// Фото профиля. Диалоги и настройки показывает экран, здесь только данные.
 class ProfileNotifier extends ChangeNotifier {
-  ProfileNotifier(this._gateway, this._storage, {this._photoPath});
+  ProfileNotifier(
+    this._gateway,
+    this._storage, {
+    this._photoPath,
+    this._username,
+  });
 
   final PhotoGateway _gateway;
   final ProfileStorage _storage;
 
   String? _photoPath;
+  String? _username;
   bool _busy = false;
   bool _disposed = false;
 
   String? get photoPath => _photoPath;
+  String? get username => _username;
   bool get busy => _busy;
 
   /// Второй вызов во время выбора игнорируется (двойной тап).
@@ -38,6 +45,20 @@ class ProfileNotifier extends ChangeNotifier {
       _busy = false;
       _notify();
     }
+  }
+
+  /// Запоминает логин после успешного входа.
+  Future<void> setUsername(String username) async {
+    await _storage.writeUsername(username);
+    _username = username;
+    _notify();
+  }
+
+  /// Стирает логин при выходе.
+  Future<void> clearUsername() async {
+    await _storage.clearUsername();
+    _username = null;
+    _notify();
   }
 
   Future<bool> openSettings() => _gateway.openSettings();

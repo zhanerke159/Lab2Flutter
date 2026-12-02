@@ -36,6 +36,17 @@ class _MemoryStorage implements ProfileStorage {
 
   @override
   Future<void> writePhotoPath(String value) async => path = value;
+
+  String? username;
+
+  @override
+  Future<String?> readUsername() async => username;
+
+  @override
+  Future<void> writeUsername(String value) async => username = value;
+
+  @override
+  Future<void> clearUsername() async => username = null;
 }
 
 void main() {
@@ -107,5 +118,18 @@ void main() {
 
     expect(second, PhotoOutcome.cancelled);
     expect(gateway.calls, 1);
+  });
+
+  test('username is saved and cleared', () async {
+    final storage = _MemoryStorage();
+    final notifier = ProfileNotifier(_ScriptedGateway([]), storage);
+
+    await notifier.setUsername('emilys');
+    expect(notifier.username, 'emilys');
+    expect(storage.username, 'emilys');
+
+    await notifier.clearUsername();
+    expect(notifier.username, isNull);
+    expect(storage.username, isNull);
   });
 }
