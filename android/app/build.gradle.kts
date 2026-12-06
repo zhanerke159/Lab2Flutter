@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.the_meal_db"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

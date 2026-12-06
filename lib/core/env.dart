@@ -12,7 +12,7 @@ abstract final class Env {
   /// Хост коллекции (MockAPI.io).
   static const planHost = String.fromEnvironment(
     'PLAN_HOST',
-    defaultValue: '6b0e82379c7de9cee4065af6.mockapi.io',
+    defaultValue: '6b0ad979ad1cde81211448a2.mockapi.io',
   );
 
   /// Хост входа (dummyjson.com).
