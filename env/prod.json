@@ -1,0 +1,6 @@
+{
+  "ENV": "prod",
+  "HOST": "www.themealdb.com",
+  "PLAN_HOST": "6b0e82379c7de9cee4065af6.mockapi.io",
+  "AUTH_HOST": "dummyjson.com"
+}

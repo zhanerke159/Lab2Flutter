@@ -1,0 +1,16 @@
+﻿apksigner.bat : WARNING: A restricted method in java.lang.System has been called
+строка:1 знак:1
++ & $apksigner verify --print-certs build\app\outputs\flutter-apk\app-a ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module 
+(file:/C:/Users/Huawei/AppData/Local/Android/Sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Signer #1 certificate DN: CN=Manapaly, OU=Zhan, O=kkk, L=Almaty, ST=Almaty, C=mm
+Signer #1 certificate SHA-256 digest: 4c01119a7cd305fa5b9045779073bc4ca7cf91ee2beac04a517c72c58ba359c9
+Signer #1 certificate SHA-1 digest: 6a5c824f807977c5feb64f218b693cd2e569b31e
+Signer #1 certificate MD5 digest: c595c6c2903968fb7dc2d7d92ca4576b
