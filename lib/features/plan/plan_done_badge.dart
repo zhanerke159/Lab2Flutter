@@ -19,4 +19,4 @@ class PlanDoneBadge extends StatelessWidget {
       ),
     );
   }
-} 
+}

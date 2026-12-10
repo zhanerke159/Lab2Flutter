@@ -4,6 +4,7 @@ import '../../core/api/api_exception.dart';
 import 'data/plan_entry.dart';
 import 'data/plan_repository.dart';
 import 'plan_state.dart';
+import 'meal_plan_summary.dart';
 
 /// Состояние плана питания. Без BuildContext, SnackBar и Navigator:
 /// только данные и состояние, всё остальное делает экран.
@@ -25,6 +26,10 @@ class PlanNotifier extends ChangeNotifier {
   int get doneCount => switch (_state) {
     PlanLoaded(:final doneCount) => doneCount,
     _ => 0,
+  };
+  MealPlanSummary summaryFor(String mealId) => switch (_state) {
+    PlanLoaded(:final entries) => MealPlanSummary.forMeal(mealId, entries),
+    _ => MealPlanSummary.empty,
   };
 
   Future<void> load() => _run();
