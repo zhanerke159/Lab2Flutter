@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'core/session/session_guard.dart';
 
 import 'app.dart';
 import 'core/api/api_client.dart';
@@ -31,6 +35,7 @@ Future<void> main() async {
   final profileStorage = PrefsProfileStorage(
     await SharedPreferences.getInstance(),
   );
+  final sessionGuard = SessionGuard(tokenStorage);
   // Читаем до runApp: первый экран и фото известны сразу (R28, R32).
   final signedIn = await tokenStorage.readToken() != null;
   final photoPath = await profileStorage.readPhotoPath();
@@ -46,7 +51,11 @@ Future<void> main() async {
   final PlanRepository planRepository = Env.useFakes
       ? FakePlanRepository(delay: const Duration(milliseconds: 600))
       : HttpPlanRepository(
-          ApiClient.live(host: Env.planHost, store: tokenStorage),
+          ApiClient.live(
+            host: Env.planHost,
+            store: tokenStorage,
+            onUnauthorized: () => unawaited(sessionGuard.expire()),
+          ),
         );
   final AuthRepository authRepository = Env.useFakes
       ? FakeAuthRepository()
@@ -54,6 +63,7 @@ Future<void> main() async {
 
   runApp(
     MealApp(
+      navigatorKey: sessionGuard.navigatorKey,
       mealRepository: mealRepository,
       planRepository: planRepository,
       authRepository: authRepository,
