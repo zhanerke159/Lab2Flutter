@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-//отправляет HTTP-запросы
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -16,11 +16,20 @@ class ApiClient {
     required this.host,
     this.store,
     this.timeout = defaultTimeout,
+    this.onUnauthorized,
   });
 
   /// Боевой клиент. Нужен, чтобы main.dart не импортировал package:http.
-  ApiClient.live({required String host, SecureStore? store})
-    : this(http.Client(), host: host, store: store);
+  ApiClient.live({
+    required String host,
+    SecureStore? store,
+    VoidCallback? onUnauthorized,
+  }) : this(
+         http.Client(),
+         host: host,
+         store: store,
+         onUnauthorized: onUnauthorized,
+       );
 
   /// Таймаут в одном месте.
   static const defaultTimeout = Duration(seconds: 10);
@@ -29,6 +38,10 @@ class ApiClient {
   final String host;
   final SecureStore? store;
   final Duration timeout;
+
+  /// Вызывается, когда сервер ответил 401 на запрос С токеном
+  /// (токен протух или отозван). Приложение выходит и открывает вход.
+  final VoidCallback? onUnauthorized;
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _request('GET', path, query: query);
@@ -61,7 +74,7 @@ class ApiClient {
         name: 'api',
       );
     }
-    _check(response);
+    _check(response, hadToken: token != null);
     return _decode(response);
   }
 
@@ -90,10 +103,14 @@ class ApiClient {
     }
   }
 
-  void _check(http.Response r) {
+  void _check(http.Response r, {required bool hadToken}) {
     final code = r.statusCode;
     if (code >= 200 && code < 300) return;
-    if (code == 401) throw const UnauthorizedException();
+    if (code == 401) {
+      // Без токена 401 — это неверный вход, а не протухшая сессия.
+      if (hadToken) onUnauthorized?.call();
+      throw const UnauthorizedException();
+    }
     if (code == 404) throw const NotFoundException();
     if (code >= 500) throw ServerException(code);
     throw ClientException(code);

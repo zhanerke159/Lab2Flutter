@@ -35,6 +35,7 @@ class MealApp extends StatelessWidget {
     required this.signedIn,
     required this.photoPath,
     this.username,
+    this.navigatorKey,
   });
 
   final MealRepository mealRepository;
@@ -48,6 +49,7 @@ class MealApp extends StatelessWidget {
   final bool signedIn;
   final String? photoPath;
   final String? username;
+  final GlobalKey<NavigatorState>? navigatorKey;
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +82,7 @@ class MealApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
+        navigatorKey: navigatorKey,
         title: 'Meal Planner',
         theme: ThemeData(colorSchemeSeed: Colors.orange, useMaterial3: true),
         initialRoute: signedIn ? AppRoutes.catalogue : AppRoutes.login,

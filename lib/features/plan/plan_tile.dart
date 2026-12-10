@@ -53,9 +53,8 @@ class PlanTile extends StatelessWidget {
       arguments: PlanFormArgs(entry: entry),
     );
     if (!context.mounted || saved == null) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Saved: ${saved.recipeName}')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Saved: ${saved.recipeName}')));
   }
 
   Future<void> _confirmDelete(BuildContext context) async {

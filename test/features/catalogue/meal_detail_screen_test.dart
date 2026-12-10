@@ -1,10 +1,16 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:the_meal_db/features/catalogue/ingredient.dart';
 import 'package:the_meal_db/features/catalogue/meal.dart';
 import 'package:the_meal_db/features/catalogue/meal_detail_screen.dart';
+import 'package:the_meal_db/features/plan/data/fake_plan_repository.dart';
+import 'package:the_meal_db/features/plan/plan_notifier.dart';
 
-Widget _app(Meal meal) => MaterialApp(home: MealDetailScreen(meal: meal));
+Widget _app(Meal meal) => ChangeNotifierProvider(
+  create: (_) => PlanNotifier(FakePlanRepository()),
+  child: MaterialApp(home: MealDetailScreen(meal: meal)),
+);
 
 void main() {
   testWidgets('shows nested ingredients and the YouTube link', (tester) async {
