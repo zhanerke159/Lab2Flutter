@@ -22,6 +22,7 @@ import 'features/plan/plan_notifier.dart';
 import 'features/profile/photo_gateway.dart';
 import 'features/profile/profile_notifier.dart';
 import 'features/profile/profile_storage.dart';
+import 'features/shopping/shopping_screen.dart';
 
 class MealApp extends StatelessWidget {
   const MealApp({
@@ -55,6 +56,7 @@ class MealApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<MealRepository>.value(value: mealRepository),
         ChangeNotifierProvider(
           create: (_) {
             final notifier = CatalogueNotifier(mealRepository);
@@ -123,6 +125,10 @@ class MealApp extends StatelessWidget {
       AppRoutes.about => MaterialPageRoute<void>(
         settings: settings,
         builder: (_) => const AboutScreen(),
+      ),
+      AppRoutes.shopping => MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) => const ShoppingScreen(),
       ),
       _ => null,
     };
