@@ -37,7 +37,8 @@ class ShoppingNotifier extends ChangeNotifier {
     notifyListeners();
     final ids = {
       for (final e in entries)
-        if (!e.done) e.recipeId,
+        // 'custom' ставит форма плана для блюд, введённых вручную: у них нет рецепта.
+        if (!e.done && e.recipeId != 'custom') e.recipeId,
     };
     try {
       final found = await Future.wait(ids.map(_fetch));
@@ -50,10 +51,14 @@ class ShoppingNotifier extends ChangeNotifier {
   }
 
   /// Рецепт мог пропасть с сервера: такой пропускаем, остальные берём.
+  /// Рецепта нет на сервере (блюдо добавлено вручную) или ответ пустой:
+  /// такой пропускаем, остальные берём.
   Future<Meal?> _fetch(String id) async {
     try {
       return await _meals.getById(id);
     } on NotFoundException {
+      return null;
+    } on BadResponseException {
       return null;
     }
   }

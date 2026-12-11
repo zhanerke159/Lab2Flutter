@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../plan/in_plan_section.dart';
+import 'add_to_plan_button.dart';
 import 'ingredients_section.dart';
 import 'link_button.dart';
 import 'meal.dart';
 import 'meal_image.dart';
-import '../plan/in_plan_section.dart';
 
 /// Всё про одно блюдо. Кнопку назад Flutter рисует сам: без BackButton и leading.
 class MealDetailScreen extends StatelessWidget {
@@ -32,6 +33,8 @@ class MealDetailScreen extends StatelessWidget {
           Wrap(spacing: 8, children: _chips()),
           const SizedBox(height: 12),
           InPlanSection(mealId: meal.id),
+          const SizedBox(height: 12),
+          AddToPlanButton(meal: meal),
           const SizedBox(height: 16),
           IngredientsSection(ingredients: meal.ingredients),
           if (instructions != null) ...[
