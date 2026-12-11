@@ -2,6 +2,17 @@
 
 All notable changes to Meal Planner are listed here.
 Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver.
+## 1.1.1
+
+### Added
+- Shopping list: ingredients of all not-done planned meals, duplicates merged, checkboxes with a counter (Profile → Shopping list).
+
+### Fixed
+- The default host for the meal plan now points to the working MockAPI project.
+
+### Tests
+- Added tests for the file cache and for offline search through the cache.
+- Added tests for the shopping list.
 
 ## [1.1.0] - 2026-12-11
 ### Added
