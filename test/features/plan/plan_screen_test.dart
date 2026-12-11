@@ -13,8 +13,8 @@ Widget _app(PlanNotifier notifier) => ChangeNotifierProvider.value(
 
 void main() {
   testWidgets('error state shows the message and Retry reloads', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final repo = FakePlanRepository(failure: const NoConnectionException());
     final notifier = PlanNotifier(repo);
     await tester.pumpWidget(_app(notifier));
