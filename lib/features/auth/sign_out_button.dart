@@ -16,16 +16,16 @@ class SignOutButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Sign out',
       icon: const Icon(Icons.logout),
-      onPressed: () => _signOut(context),
+      onPressed: () => signOutAndOpenLogin(context),
     );
   }
+}
 
-  Future<void> _signOut(BuildContext context) async {
-    final auth = context.read<AuthNotifier>();
-    final profile = context.read<ProfileNotifier>();
-    final navigator = Navigator.of(context);
-    await auth.signOut();
-    await profile.clearUsername();
-    unawaited(navigator.pushNamedAndRemoveUntil(AppRoutes.login, (_) => false));
-  }
+Future<void> signOutAndOpenLogin(BuildContext context) async {
+  final auth = context.read<AuthNotifier>();
+  final profile = context.read<ProfileNotifier>();
+  final navigator = Navigator.of(context);
+  await auth.signOut();
+  await profile.clearUsername();
+  unawaited(navigator.pushNamedAndRemoveUntil(AppRoutes.login, (_) => false));
 }

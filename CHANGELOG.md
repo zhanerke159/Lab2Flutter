@@ -24,3 +24,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver.
 - Offline cache for meals with a "stale data" banner
 - Release build: signed arm64-v8a APK, `--obfuscate`, `env/prod.json`
 - Typed API errors (`ApiException`) with loading, error and empty states
+- Redesigned profile: avatar, planned/done statistics, settings card with About and Sign out (with confirmation)
+- Edit display name in the profile (validated, max 20 characters)

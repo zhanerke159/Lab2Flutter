@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_routes.dart';
+import '../auth/sign_out_button.dart';
 import 'photo_outcome.dart';
 import 'photo_source.dart';
-import 'profile_avatar.dart';
+import 'profile_header.dart';
 import 'profile_notifier.dart';
-import '../../core/app_routes.dart';
+import 'edit_name_dialog.dart';
+import 'profile_stats.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -15,40 +18,77 @@ class ProfileScreen extends StatelessWidget {
     final notifier = context.watch<ProfileNotifier>();
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ProfileAvatar(path: notifier.photoPath),
-            const SizedBox(height: 16),
-            if (notifier.username != null) ...[
-              Text(
-                notifier.username!,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 16),
-            ],
-            FilledButton.icon(
-              onPressed: notifier.busy ? null : () => _choose(context),
-              icon: notifier.busy
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.photo_camera),
-              label: const Text('Change photo'),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          ProfileHeader(
+            photoPath: notifier.photoPath,
+            username: notifier.username,
+            busy: notifier.busy,
+            onChangePhoto: () => _choose(context),
+          ),
+          const SizedBox(height: 24),
+          const ProfileStats(),
+          const SizedBox(height: 24),
+          Card.outlined(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.edit_outlined),
+                  title: const Text('Edit name'),
+                  onTap: () => _editName(context),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.info_outline),
+                  title: const Text('About'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.pushNamed(context, AppRoutes.about),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.logout),
+                  title: const Text('Sign out'),
+                  onTap: () => _confirmSignOut(context),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            TextButton.icon(
-              onPressed: () => Navigator.pushNamed(context, AppRoutes.about),
-              icon: const Icon(Icons.info_outline),
-              label: const Text('About'),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sign out?'),
+        content: const Text('You will need to sign in again.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    await signOutAndOpenLogin(context);
+  }
+
+  Future<void> _editName(BuildContext context) async {
+    final notifier = context.read<ProfileNotifier>();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => EditNameDialog(initial: notifier.username),
+    );
+    if (name == null) return;
+    await notifier.setUsername(name);
   }
 
   Future<void> _choose(BuildContext context) async {
