@@ -10,9 +10,13 @@ final class ShoppingLoading extends ShoppingState {
 }
 
 final class ShoppingLoaded extends ShoppingState {
-  const ShoppingLoaded(this.items);
+  const ShoppingLoaded(this.items, this.groups);
 
+  /// Общий список (режим All).
   final List<ShoppingItem> items;
+
+  /// Список по блюдам (режим By meal).
+  final List<ShoppingGroup> groups;
 
   bool get isEmpty => items.isEmpty;
 }

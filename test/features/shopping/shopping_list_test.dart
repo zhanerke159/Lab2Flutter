@@ -38,4 +38,35 @@ void main() {
   test('empty list of meals gives empty list', () {
     expect(ShoppingList.build(const []), isEmpty);
   });
+
+  test('groupByMeal keeps each meal separate and does not merge', () {
+    final groups = ShoppingList.groupByMeal([
+      _meal('1', [const Ingredient(name: 'Onion', measure: '2')]),
+      _meal('2', [const Ingredient(name: 'Onion', measure: '1 sliced')]),
+    ]);
+    expect(groups.map((g) => g.mealName), ['Meal 1', 'Meal 2']);
+    expect(groups[0].items.single.amount, '2');
+    expect(groups[1].items.single.amount, '1 sliced');
+  });
+
+  test('groupByMeal skips meals without ingredients', () {
+    final groups = ShoppingList.groupByMeal([
+      _meal('1', const []),
+      _meal('2', [const Ingredient(name: 'Salt')]),
+    ]);
+    expect(groups, hasLength(1));
+    expect(groups.single.mealId, '2');
+  });
+
+  test('keyFor is different for the same ingredient in different meals', () {
+    final groups = ShoppingList.groupByMeal([
+      _meal('1', [const Ingredient(name: 'Onion')]),
+      _meal('2', [const Ingredient(name: 'Onion')]),
+    ]);
+    expect(
+      groups[0].keyFor(groups[0].items.single) ==
+          groups[1].keyFor(groups[1].items.single),
+      isFalse,
+    );
+  });
 }
