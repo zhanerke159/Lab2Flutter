@@ -2,6 +2,16 @@
 
 All notable changes to Meal Planner are listed here.
 Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver.
+## [1.1.2] - 2026-12-11
+
+### Added
+- "Add to plan" button on the meal screen: the plan entry gets the real recipe, so the shopping list works for it.
+
+### Fixed
+- The shopping list skips entries added by hand and recipes the server cannot return, instead of showing an error.
+
+### Tests
+- Added a test for the "Add to plan" button.
 ## 1.1.1
 
 ### Added
