@@ -1,6 +1,6 @@
 import '../catalogue/meal.dart';
 
-/// Одна строка списка: продукт и все его количества из разных блюд.
+/// Одна строка списка: продукт и все его количества.
 class ShoppingItem {
   const ShoppingItem({
     required this.key,
@@ -16,8 +16,24 @@ class ShoppingItem {
   final String amount;
 }
 
+/// Продукты одного блюда (режим «By meal»).
+class ShoppingGroup {
+  const ShoppingGroup({
+    required this.mealId,
+    required this.mealName,
+    required this.items,
+  });
+
+  final String mealId;
+  final String mealName;
+  final List<ShoppingItem> items;
+
+  /// Ключ галочки: один и тот же продукт в разных блюдах отмечается отдельно.
+  String keyFor(ShoppingItem item) => '$mealId:${item.key}';
+}
+
 abstract final class ShoppingList {
-  /// Собирает продукты из рецептов, склеивая одинаковые.
+  /// Общий список: одинаковые продукты из всех рецептов склеены.
   static List<ShoppingItem> build(List<Meal> meals) {
     final names = <String, String>{};
     final amounts = <String, List<String>>{};
@@ -41,5 +57,18 @@ abstract final class ShoppingList {
           amount: amounts[key]!.join(' + '),
         ),
     ];
+  }
+
+  /// Раздельный список: по группе на каждое блюдо, без блюд без продуктов.
+  static List<ShoppingGroup> groupByMeal(List<Meal> meals) {
+    final groups = <ShoppingGroup>[];
+    for (final meal in meals) {
+      final items = build([meal]);
+      if (items.isEmpty) continue;
+      groups.add(
+        ShoppingGroup(mealId: meal.id, mealName: meal.name, items: items),
+      );
+    }
+    return groups;
   }
 }
