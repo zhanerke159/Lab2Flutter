@@ -1,99 +1,70 @@
-# TEAM.md — Weekly Meal Planner
+# TEAM.md — Meal Planner
 
-**Topic:** weekly meal planner (TheMealDB catalogue + own `plans` collection)
-**Team:** A = <NAME A> (<email>), B = <NAME B> (<email>)
+**Topic:** weekly meal planner (TheMealDB catalogue + own `mealplans` collection).
+**Project:** Lab 2 (REST API Client) continued as the Final Project, as agreed with the instructor (see `PROPOSAL.md`).
+
+## Team
+
+| Role | Name | Email | GitHub |
+| --- | --- | --- | --- |
+| A | Zhanerke | z_manapaly@kbtu.kz | zhanerke159 |
+| B | Balzhan | b_kyzyr@kbtu.kz | bkyzyr |
 
 ## Backend
-- Catalogue: TheMealDB, `https://www.themealdb.com/api/json/v1/1/`
-- Collection: MockAPI.io, base URL: `<https://xxxx.mockapi.io/api/v1>` (resource `plans`)
-- Postman screenshots: `docs/`
+
+- Catalogue: TheMealDB, public API without a key — `https://www.themealdb.com/api/json/v1/1/`
+- Collection: MockAPI.io, base URL `https://6b0e82379c7de9cee4065af6.mockapi.io`, resource `mealplans` (e.g. `GET /mealplans`).
+- Login: dummyjson.com, `POST https://dummyjson.com/auth/login` returns the token.
+- `mealplans` fields: `id`, `recipeId`, `recipeName`, `thumbUrl` (nullable), `day`, `mealType`, `servings`, `done`, `notes` (nullable).
+- Hosts are passed with `--dart-define` (`HOST`, `PLAN_HOST`, `AUTH_HOST`) and read only in `lib/core/env.dart`.
+- Postman screenshots of both APIs: `docs/postman/`.
 
 ## Owners
-Split: **by feature**.
+
+Split: **by feature** (the same split as in `PROPOSAL.md`). Each person owns at least one feature end to end and one shared area.
 
 | Area | Owner | Reviewer |
-|---|---|---|
-| lib/core/api (ApiClient, ApiException) | A | B |
-| lib/features/catalogue (model, repo, notifier, list, detail) | A | B |
-| lib/features/collection (model, repo, notifier, list, form) | B | A |
-| lib/features/auth + core/storage (secure storage) | B | A |
-| lib/features/settings (theme, photo, About) | shared (A: About/Env, B: settings/photo) | each other |
-| test/ for each feature | same as its feature | other |
-| release (keystore, APK, GitHub Releases, README) | shared | each other |
-
-## Workflow
-- Branches: `feature/<name>`; merge only through a PR reviewed by the other person (at least one comment per PR).
-- Merge: the PR author merges after approval.
-- Commit messages name the change (`add offline cache for meals`), never `fix`/`wip`/`final`.
-- Commits under own name and email.
-
-## Contributions
-Paste `git shortlog -sn` on the day of the defence (neither below 35 %).
-
-## Decisions
-1. <decision> — <who>
-2. ...
-
-# TEAM
-
-Project: Meal planning application (Lab 2, REST API Client).
-Catalog: TheMealDB (https://www.themealdb.com/api.php).
-Collection: Meal plans on MockAPI.io.
-Members: Zhanerke, Balzhan.
-
-## Backend
-
-- Catalog: TheMealDB, a public API requiring no authorization.
-- Collection: MockAPI.io, `meal plans` resource.
-- Host: `6b0e82379c7de9cee4065af6.mockapi.io`
-- `meal plans` fields: ID, recipe ID, recipe name, thumbnail URL, day, meal type, servings, is-completed status, notes.
-- Postman screenshots for the APIs are located in `docs/`.
-
-## Ownership
-
-Feature-based breakdown: A is responsible for the catalog and network layer; B is responsible for the collection, authentication (login), and storage.
-
-| Folder / Area | Owner | Reviewer |
 | --- | --- | --- |
-| lib/core/api (ApiClient, ApiException) | A | B |
-| lib/core/storage (SecureStore) | B | A |
-| lib/core/env.dart, About screen | A | B |
-| lib/features/catalog | A | B |
-| lib/features/plan (collection, form) | B | A |
-| lib/features/auth (login, token) | B | A |
-| lib/features/settings (theme, filters) | A | B |
-| Profile and photos (image selection, permissions) | B | A |
-| test/ for each of the folders above | Folder Owner | Folder Reviewer |
-| Release: Keystore, APK, GitHub Releases | B | A |
-| README.md, CHANGELOG.md, docs/packages.md | A | B |
+| `lib/core/api` (ApiClient, ApiException, error texts), session guard (401 → login) | A (Zhanerke) | B |
+| `lib/core/env.dart`, `lib/features/about` | A | B |
+| `lib/features/catalogue` (model, repository, cache, search, detail) | A | B |
+| `lib/features/shopping` | A | B |
+| `lib/features/plan` (model, repository, notifier, list, form) | B (Balzhan) | A |
+| `lib/features/auth`, `lib/core/storage` (token in secure storage) | B | A |
+| `lib/features/profile` (username, photo) | B | A |
+| `lib/features/settings` (dark mode) and the plan grid from 600 px | B | A |
+| `test/` for each folder above | owner of the folder | reviewer of the folder |
+| Release: keystore, APK, GitHub Releases | B | A |
+| Checks: `tool/check_layers.sh`, `flutter analyze`, `CHANGELOG.md`, `docs/packages.md` | A | B |
+| `README.md`, `TEAM.md`, `docs/decisions.md` | B | A |
 
-Shared components (e.g., `tool/check_layers.sh`, common widgets used across the four modes) are developed by A, while B utilizes them.
+Demo at the defence: A shows catalogue, search, offline cache, About; B shows login, plan CRUD, profile and photo, dark mode.
 
 ## Workflow
 
-- Branches are named `feature/<name>`, for example, `feature/plan-model`.
-- Direct pushes to `main` are prohibited; branch protection is enabled on GitHub.
-- All changes must be submitted via a pull request (PR). Each PR must be reviewed by someone other than the author, with at least one comment provided if any changes are made to the PR.
-- Merging is performed by someone other than the PR author.
-- Commit messages should describe the specific changes (e.g., "add PlanEntry model with fromJson tests"); avoid labels like "fix," "wip," or "final."
-- Commits must be made using the contributor's own name and email address.
-- Before starting work: perform a `git pull` on `main`, then create a new branch.
-- Flutter version: 3.50.1 (Dart 3.14.0). Please document any updates here.
+- Before starting: `git pull` on `main`, then a new branch `feature/<name>` (or `docs/<name>`).
+- No direct pushes to `main`; everything goes through a pull request.
+- Every PR is reviewed by the other person, with at least one comment on a PR that changed something.
+- The PR is merged by the person who is not its author, with a merge commit (not squash), so every commit keeps its author.
+- Commit messages name the change (`add PlanEntry model with fromJson tests`), never `fix`, `wip` or `final`.
+- Commits are made under your own name and email.
+- Flutter version: 3.50.1 (Dart 3.14.0). Any update is written here.
 
 ## Contributions
 
-On the day of the final defense, include the output of `git shortlog -sn` here:
+Output of `git shortlog -sn`, pasted on the day of the defence (neither name below 35 %):
 
 ```
-(currently empty)
+(paste the output here after the last merge)
 ```
 
 ## Decisions
 
-1. Work is divided by features rather than by architectural layers. (<Name A> and <Name B>)
-2. The catalog is sourced from TheMealDB, and the collection is stored on MockAPI.io. (<Name A> and <Name B>)
-3. Nested object structure: the `Ingredient` list is constructed within `Meal.fromJson` by parsing the `strIngredient1..20` and `strMeasure1..20` fields. (<Name A>)
-4. The MockAPI host is passed via `--dart-define`; it is not hardcoded. (<Name A>)
-5. State is managed using `ChangeNotifier` and a provider. (<Name B>)
-6. Mock repositories are created on the very first day; they are enabled by setting `USE_FAKES=true`. (<Name B>)
-7. The Flutter version is fixed and shared between the two developers. (<Name B>)
+The full list (with the owner and the rejected alternative for each) is in [docs/decisions.md](docs/decisions.md). The main ones:
+
+1. Work is split by features, not by layers. — Zhanerke and Balzhan
+2. The catalogue comes from TheMealDB, the collection lives on MockAPI.io. — Zhanerke and Balzhan
+3. Hosts are passed with `--dart-define` and read only in `lib/core/env.dart`. — Zhanerke
+4. State is managed with `ChangeNotifier` and `provider`. — Balzhan
+5. Every repository has a `Fake…` version, switched on with `USE_FAKES=true`. — Balzhan
+6. The Flutter version is fixed and shared between both developers. — Balzhan
